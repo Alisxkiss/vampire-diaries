@@ -1,0 +1,405 @@
+/* ЩОДЕННИКИ ВАМПІРА — кінематографічне оформлення
+   Кремовий #F5EDE5, винний #4B1729, оливковий #465543. */
+
+/* 1. Базове оформлення */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+    margin: 0;
+    background-color: #F5EDE5;
+    background-image:
+        linear-gradient(90deg, #F5EDE512 0%, #F9F3EC60 24%, #F9F3EC78 50%, #F9F3EC60 76%, #F5EDE512 100%),
+        url("../images/cinematic-background.webp");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    color: #2D2325;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+}
+.container { width: 92%; max-width: 1440px; margin: 0 auto; }
+h1, h2, h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: normal;
+    color: #4B1729;
+    line-height: 1.14;
+    margin: 0 0 15px;
+}
+h1 { font-size: 56px; letter-spacing: -1.5px; }
+h2 { font-size: 35px; letter-spacing: -0.5px; }
+h3 { font-size: 25px; }
+p { margin: 0 0 16px; }
+a { color: #732D46; text-decoration: none; }
+a:hover { color: #A54760; }
+a:focus-visible { outline: 3px solid #AC6275; outline-offset: 4px; }
+img { max-width: 100%; }
+figure { margin: 0; }
+figcaption { color: #6B5A59; font-size: 13px; margin-top: 9px; }
+ul, ol { padding-left: 24px; }
+li { margin-bottom: 8px; }
+strong { color: #4B1729; }
+
+/* 2. Шапка й навігація */
+header {
+    background-color: #4B1729;
+    background-image: linear-gradient(110deg, #562034, #341621 75%, #4B1729);
+    color: #FFF9F4;
+    border-bottom: 2px solid #A76A7A;
+}
+.header-content { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.logo { color: #FFF9F4; font-family: Georgia, serif; font-size: 23px; line-height: 1; letter-spacing: 0.2px; white-space: nowrap; }
+.logo span { font-weight: normal; }
+.logo:hover { color: #F1C6CC; }
+nav ul { display: flex; align-items: center; flex-wrap: wrap; gap: 20px; list-style-type: none; padding: 0; margin: 0; }
+nav li { margin: 0; }
+nav a {
+    display: block;
+    padding: 23px 0 20px;
+    border-bottom: 3px solid transparent;
+    color: #E4C9D0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 15px;
+    font-weight: normal;
+    white-space: nowrap;
+}
+nav a:hover, nav a.active { color: #FFFFFF; border-bottom-color: #E2A4B2; }
+
+/* 3. Великий фотобанер */
+.hero {
+    position: relative;
+    overflow: hidden;
+    background-color: #32131F;
+    background-image: linear-gradient(110deg, #4B1729 0%, #291820 70%);
+    border-bottom: 3px solid #A76A7A;
+}
+.hero-layout { min-height: 355px; display: flex; align-items: center; }
+.hero-content { position: relative; z-index: 2; width: 38%; max-width: 490px; padding: 34px 0; }
+.hero h1 { font-size: clamp(49px, 5.6vw, 82px); color: #FFF5E9; font-style: italic; line-height: 0.98; letter-spacing: -2px; margin: 13px 0 21px; }
+.hero-title-accent { font-style: italic; color: #F0CFCD; }
+.hero-text { color: #F1DFE0; font-size: 18px; max-width: 360px; }
+.overline { font-size: 11px; font-weight: bold; color: #8A4F60; letter-spacing: 1.4px; text-transform: uppercase; margin-bottom: 10px; }
+.hero-kicker { color: #E8B4C2; }
+.hero-cast { position: absolute; top: 0; right: 0; bottom: 0; width: 66%; max-width: 1280px; overflow: hidden; }
+.hero-cast img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 15%; }
+.hero-cast::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #3D1726 0%, #3D1726CC 5%, #3D172600 27%); }
+
+/* 4. Посилання-кнопки */
+.button, .team-button {
+    display: inline-block;
+    padding: 10px 17px;
+    background-color: #732D46;
+    color: #FFF9F4;
+    border: 1px solid #732D46;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: bold;
+    margin: 5px 6px 0 0;
+    transition: background-color 0.2s, color 0.2s;
+}
+.button:hover, .team-button:hover { color: #FFFFFF; background-color: #A04560; }
+.button-outline { background-color: transparent; color: #732D46; border-color: #9B586C; }
+.button-outline:hover { background-color: #732D46; color: #FFFFFF; }
+.hero .button { background-color: #4B1729B3; border-color: #E1BBC4; font-family: Georgia, serif; font-size: 15px; }
+.hero .button:hover { background-color: #A74F67; }
+.hero .button-outline { background-color: transparent; color: #FFF9F4; border-color: #E1BBC4; }
+.hero .button-outline:hover { background-color: #732D46; }
+
+/* 5. Картки трьох центральних персонажів */
+.content-section { padding: 35px 0; border-bottom: 1px solid #B99D9580; }
+.content-section > h2::after, .section-heading h2::after {
+    content: "";
+    display: block;
+    width: 54px;
+    height: 2px;
+    margin-top: 10px;
+    background-image: linear-gradient(90deg, #8B3E55, #B99777);
+}
+.cast-preview { padding: 30px 0 25px; border: 0; }
+.section-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 16px; }
+.section-heading h2, .section-heading p { margin: 0; }
+.section-heading a { font-size: 14px; font-weight: bold; }
+.section-heading p { color: #6B5A59; font-size: 14px; }
+.cast-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.cast-card {
+    display: flex;
+    align-items: stretch;
+    gap: 15px;
+    padding: 10px;
+    border: 1px solid #D9C4B9;
+    border-radius: 11px;
+    background-color: #FFF9F4;
+    box-shadow: 0 6px 22px #3C1A2222;
+    transition: border-color 0.2s, transform 0.2s;
+}
+.cast-card:hover { border-color: #A76677; transform: translateY(-3px); }
+.cast-photo { position: relative; display: block; width: 46%; flex-shrink: 0; min-height: 180px; overflow: hidden; border-radius: 7px; }
+.cast-photo img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
+.cast-text { flex: 1; min-width: 0; padding: 5px 3px 3px 0; }
+.cast-text h3 { font-size: 27px; line-height: 1.05; margin-bottom: 9px; }
+.cast-text h3 a { color: #4B1729; }
+.cast-text p { font-size: 14px; line-height: 1.5; margin-bottom: 8px; }
+.cast-text .actor { font-size: 12px; color: #8A4F60; }
+
+/* 6. Team Damon та Team Stefan */
+.team-section { padding: 12px 0 29px; border-bottom: 1px solid #B99D9580; }
+.team-intro { color: #655657; max-width: 1010px; font-size: 15px; }
+.team-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+.team-card {
+    display: flex;
+    min-height: 218px;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    overflow: hidden;
+    position: relative;
+    scroll-margin-top: 15px;
+    box-shadow: 0 7px 21px #3C1A2226;
+}
+.team-damon { background-color: #561B2F; border-color: #67263C; color: #FFF4F2; }
+.team-stefan { background-color: #465543; border-color: #596B54; color: #F5FAF1; }
+.team-card img { display: block; width: 54%; object-fit: cover; object-position: center; mask-image: linear-gradient(90deg, transparent, #000 13%); }
+.team-text { width: 46%; padding: 19px 12px 19px 19px; z-index: 1; }
+.team-text h3 { color: #FFF5E9; font-size: clamp(26px, 3.0vw, 42px); font-style: italic; margin: 0 0 8px; }
+.team-name { font-size: 10px; font-weight: bold; letter-spacing: 1.5px; color: #F1C8D1; margin: 0 0 8px; }
+.team-stefan .team-name { color: #D1DFC9; }
+.team-text p:not(.team-name) { font-size: 14px; line-height: 1.45; margin-bottom: 11px; }
+.team-button { background-color: transparent; color: #FFF9F4; border-color: #E1BBC4; padding: 7px 11px; font-size: 12px; }
+.team-stefan .team-button { border-color: #B2C2A8; }
+.team-stefan .team-button:hover { background-color: #62755C; }
+.team-damon .team-button:hover { background-color: #893A54; }
+.team-result { display: none; margin: 11px 0 0; font-weight: bold; }
+.team-card:target .team-result { display: block; }
+.team-damon:target { outline: 3px solid #A64E69; outline-offset: 3px; }
+.team-stefan:target { outline: 3px solid #718A67; outline-offset: 3px; }
+.team-note { margin: 10px 0 0; }
+
+/* 7. Вступні відомості, внутрішні сторінки й текст */
+.stats {
+    display: flex; margin: 28px 0 0;
+    background-color: #FFF9F4;
+    background-image: linear-gradient(110deg, #F9EFE5, #FFF9F4 48%, #EDE1DC);
+    border: 1px solid #CDB3A7;
+    border-radius: 10px;
+    box-shadow: 0 5px 18px #3C1A2210;
+}
+.stats div { width: 33.333%; padding: 14px 9px; text-align: center; }
+.stats div + div { border-left: 1px solid #E4D5CD; }
+.stats strong { display: block; font-family: Georgia, serif; font-size: 33px; font-weight: normal; line-height: 1.1; }
+.stats span { font-size: 13px; color: #6B5A59; }
+/* Фотобанери внутрішніх сторінок у тому самому стилі, що й головна */
+.page-banner {
+    position: relative;
+    overflow: hidden;
+    background-color: #32131F;
+    background-image: linear-gradient(100deg, #541B30 0%, #32131F 55%, #24191D 100%);
+    border-bottom: 3px solid #A76A7A;
+}
+.page-banner-layout { min-height: 282px; display: flex; align-items: center; }
+.page-banner-content { position: relative; z-index: 2; width: 43%; max-width: 540px; padding: 34px 0; }
+.page-banner-content h1 {
+    color: #FFF5E9;
+    font-style: italic;
+    font-size: clamp(40px, 4.2vw, 63px);
+    margin: 10px 0 15px;
+}
+.page-banner-content p { color: #F1DFE0; max-width: 470px; font-size: 17px; line-height: 1.55; }
+.page-banner-content .overline { font-size: 11px; color: #E8B4C2; }
+.page-banner-content .button { border-color: #E1BBC4; background-color: #4B1729B3; }
+.page-banner-content .button:hover { background-color: #A74F67; }
+.page-banner-art {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 61%;
+    max-width: 1120px;
+    display: flex;
+    overflow: hidden;
+}
+.page-banner-art img { display: block; min-width: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 16%; }
+.page-banner-art::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #401729 0%, #401729B3 8%, #40172900 28%);
+}
+.page-banner--supporting .page-banner-art img { width: 25%; object-position: center 28%; }
+.page-banner--supporting .page-banner-art img:first-child { object-position: 61% center; }
+.page-banner--books .page-banner-art img { object-position: center 10%; }
+.page-banner--seasons .page-banner-layout { min-height: clamp(282px, 26vw, 410px); }
+.page-banner--seasons .page-banner-art { width: 59%; max-width: 1030px; }
+.page-banner--seasons .page-banner-art img { object-fit: contain; object-position: right center; }
+.page-banner--seasons .page-banner-art::after { background: linear-gradient(90deg, #32131F 0%, #32131F00 9%); }
+.page-body { padding-top: 9px; }
+.panel, .audio-panel {
+    background-color: #FFF9F4;
+    border: 1px solid #D9C4B9;
+    border-left: 4px solid #732D46;
+    padding: 22px 25px;
+    margin: 19px 0;
+    border-radius: 9px;
+    box-shadow: 0 3px 12px #3C1A2208;
+}
+.about-article, .book-intro { display: flex; justify-content: space-between; align-items: flex-start; gap: 30px; }
+.about-article { align-items: center; }
+.about-article > div { flex: 1; min-width: 0; }
+.about-photo { width: 30%; max-width: 360px; flex-shrink: 0; }
+.about-photo, .book-intro figure { background-color: #FFF9F4; border: 1px solid #D9C4B9; padding: 9px; border-radius: 10px; overflow: hidden; }
+.about-photo img, .book-intro img { display: block; width: 100%; border-radius: 6px; }
+blockquote { margin: 22px 0; padding: 15px 20px; border-left: 3px solid #732D46; background-color: #EFE0DB; font: italic 24px/1.4 Georgia, serif; color: #4B1729; }
+cite { display: block; font: normal 13px/1.4 Arial, sans-serif; color: #6B5A59; margin-top: 8px; }
+.map-box { padding: 12px; overflow-x: auto; background-color: #FFF9F4; border: 1px solid #D9C4B9; border-radius: 9px; }
+.image-map { display: block; width: 600px; height: 250px; max-width: none; margin: 0 auto; }
+.quick-links { display: flex; flex-wrap: wrap; gap: 18px; }
+.quick-links a { min-width: 220px; flex: 1; color: #2D2325; }
+.quick-links .panel:hover { border-color: #A76677; background-color: #F2E2DD; }
+
+/* 8. Детальні сторінки героїв */
+.main-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 27px;
+    padding: 18px;
+    margin: 0 0 22px;
+    background-color: #FFF9F4;
+    border: 1px solid #D9C4B9;
+    border-radius: 11px;
+    box-shadow: 0 4px 15px #3C1A2210;
+    scroll-margin-top: 20px;
+}
+.main-card figure { width: 31%; overflow: hidden; border-radius: 8px; }
+.main-card figure img { width: 100%; display: block; aspect-ratio: 1/1; object-fit: cover; object-position: center 35%; }
+.main-card > div { width: 69%; padding: 11px 5px 5px 0; }
+.main-card p:last-child { margin-bottom: 0; }
+.main-card:target { outline: 3px solid #A64E69; outline-offset: 3px; }
+.actor { font-weight: bold; font-size: 13px; color: #8A4F60; margin-bottom: 13px; }
+.character-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.character-card {
+    display: flex; align-items: flex-start; gap: 18px;
+    padding: 14px;
+    background-color: #FFF9F4; border: 1px solid #D9C4B9;
+    overflow: hidden; border-radius: 11px; box-shadow: 0 5px 18px #3C1A2219;
+}
+.character-card:hover { border-color: #A76677; }
+.character-card img { width: 38%; flex-shrink: 0; display: block; aspect-ratio: 1/1; object-fit: cover; object-position: center 35%; border-radius: 7px; }
+.card-text { flex: 1; min-width: 0; padding: 5px 0 5px; }
+.card-text p { font-size: 15px; }
+.card-text .overline { font-size: 10px; }
+.card-text p:last-child { margin-bottom: 0; }
+
+/* 9. Книжкова серія */
+.book-intro { align-items: center; }
+.book-intro figure { width: 47%; }
+.book-intro article { width: 53%; }
+.book-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.book-card { background-color: #FFF9F4; border: 1px solid #D9C4B9; border-left: 5px solid #732D46; padding: 19px; border-radius: 8px; }
+.book-card span { display: block; font: 31px/1 Georgia, serif; color: #A65A72; padding-bottom: 11px; border-bottom: 1px solid #E4D5CD; margin-bottom: 13px; }
+.book-card h3 { font-size: 21px; }
+.book-card p:last-child { font-size: 15px; margin-bottom: 0; }
+
+/* 10. Таблиці та хронологія */
+.table-scroll { overflow-x: auto; margin: 19px 0; }
+table { width: 100%; min-width: 580px; border-collapse: collapse; background-color: #FFF9F4; font-size: 15px; }
+caption { text-align: left; color: #6B5A59; font-style: italic; padding-bottom: 10px; }
+th, td { border: 1px solid #DCC9C4; padding: 12px; text-align: left; }
+thead th { color: #FFF9F4; background-color: #4B1729; }
+tbody th { color: #4B1729; }
+tbody tr:nth-child(even) { background-color: #F2E5E0; }
+tbody tr:hover { background-color: #EDE0DC; }
+.total th, .total td { color: #FFF9F4; background-color: #732D46; font-weight: bold; }
+.timeline li { padding: 12px 0; border-bottom: 1px solid #E4D5CD; }
+
+/* 11. Трейлер і музика */
+.trailer-card { display: flex; align-items: center; gap: 26px; background-color: #FFF9F4; border: 1px solid #D9C4B9; border-radius: 10px; overflow: hidden; padding: 16px; margin: 18px 0; }
+.trailer-photo { width: 32%; max-width: 320px; }
+.trailer-photo img { display: block; width: 100%; height: auto; border-radius: 7px; }
+.trailer-photo figcaption { text-align: center; }
+.trailer-content { flex: 1; padding: 8px 0; }
+.trailer-content h3 { font-size: 30px; }
+.video-box { width: 100%; max-width: 960px; border: 1px solid #B7A5A6; border-radius: 9px; margin: 18px auto; overflow: hidden; background-color: #2D2325; }
+.video-box iframe, .video-box video { display: block; width: 100%; height: auto; aspect-ratio: 16/9; border: 0; }
+audio { display: block; width: 100%; max-width: 540px; margin: 12px 0; }
+.audio-panel hr { border: 0; border-top: 1px solid #E4D5CD; margin: 22px 0; }
+.note, .muted, .team-note { font-size: 13px; color: #6B5A59; }
+
+/* 12. Підвал */
+footer {
+    text-align: center; color: #E7CDD3; background-color: #4B1729;
+    background-image: linear-gradient(100deg, #4B1729, #32131F);
+    border-top: 2px solid #A76A7A;
+    padding: 25px 0; margin-top: 26px; font-size: 13px;
+}
+footer p { margin: 5px 0; }
+footer p:first-child { color: #FFF9F4; }
+
+/* 13. Адаптивне оформлення */
+@media (max-width: 1100px) {
+    .header-content { flex-wrap: wrap; gap: 8px; padding-top: 13px; }
+    nav ul { gap: 17px; }
+    nav a { padding: 11px 0 9px; }
+    .hero-layout { min-height: 355px; }
+    .page-banner-layout { min-height: 255px; }
+    .character-grid { grid-template-columns: 1fr; }
+    .cast-card { gap: 10px; }
+    .cast-text h3 { font-size: 20px; }
+    .team-text { padding-left: 14px; }
+}
+@media (max-width: 850px) {
+    .hero-layout, .page-banner-layout { min-height: 0; display: block; width: 100%; }
+    .page-banner-content { width: 92%; max-width: 100%; margin: 0 auto; padding: 26px 0 12px; }
+    .page-banner-content h1 { font-size: 45px; }
+    .page-banner-art, .page-banner--seasons .page-banner-art { position: relative; width: 100%; max-width: none; height: 250px; }
+    .page-banner-art img { object-position: center 23%; }
+    .page-banner--seasons .page-banner-art { height: auto; aspect-ratio: 2 / 1; }
+    .page-banner--seasons .page-banner-art img { object-fit: contain; object-position: center; }
+    .page-banner-art::after { background: linear-gradient(180deg, #32131F 0%, #32131F00 18%); }
+    .hero-content { width: 92%; max-width: 100%; margin: 0 auto; padding: 29px 0 22px; }
+    .hero h1 { font-size: 54px; }
+    .hero-cast { position: relative; width: 100%; aspect-ratio: 16/9; max-height: 380px; }
+    .hero-cast img { object-position: center; }
+    .hero-cast::after { background: linear-gradient(180deg, #32131F 0%, #32131F00 18%); }
+    .cast-grid { grid-template-columns: 1fr; }
+    .cast-card { align-items: center; }
+    .cast-photo { width: 128px; height: 128px; min-height: 0; }
+    .cast-text h3 { font-size: 24px; }
+    .cast-text p { font-size: 14px; }
+    .team-grid { grid-template-columns: 1fr; }
+    .team-card { min-height: 205px; }
+    .team-text { padding: 20px; }
+    .book-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+    .container { width: 92%; }
+    .page-banner-content h1 { font-size: 39px; }
+    .page-banner-art { height: 190px; }
+    .page-banner--seasons .page-banner-art { height: auto; aspect-ratio: 2 / 1; }
+    body { background-position: center; }
+    h1 { font-size: 39px; }
+    h2 { font-size: 29px; }
+    .hero h1 { font-size: 47px; }
+    .hero-text { font-size: 16px; }
+    .header-content { padding-top: 16px; }
+    nav ul { gap: 3px 14px; }
+    nav a { font-size: 12px; }
+    .main-card, .about-article, .book-intro, .trailer-card { flex-direction: column; gap: 15px; }
+    .main-card figure, .main-card > div, .about-article > div, .about-photo, .book-intro figure, .book-intro article, .trailer-photo { width: 100%; }
+    .about-article > div { flex: initial; }
+    .about-photo { align-self: center; max-width: 360px; }
+    .main-card figure { max-width: 330px; }
+    .trailer-photo { max-width: 310px; }
+    .stats strong { font-size: 23px; }
+    .stats span { font-size: 11px; }
+}
+@media (max-width: 420px) {
+    .cast-photo { width: 105px; height: 132px; }
+    .cast-text h3 { font-size: 20px; }
+    .cast-text p { font-size: 12px; }
+    .team-card { display: flex; flex-direction: column-reverse; }
+    .team-card img { width: 100%; aspect-ratio: 16/9; mask-image: none; }
+    .team-text { width: 100%; padding: 18px; }
+    .book-grid { grid-template-columns: 1fr; }
+    .character-card { flex-direction: column; }
+    .character-card img { width: 100%; }
+    .hero h1 { font-size: 42px; }
+    .stats strong { font-size: 19px; }
+    .panel, .audio-panel { padding: 18px; }
+}
